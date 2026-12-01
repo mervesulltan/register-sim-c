@@ -1,0 +1,5 @@
+# register-sim-c
+
+Register-level GPIO driver in C, simulated on a PC with unit tests.
+
+Work in progress.
