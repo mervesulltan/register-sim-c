@@ -23,4 +23,15 @@ void sim_gpio_reset(void)
     }
 }
 
+void sim_gpio_apply(gpio_regs_t *port)
+{
+    uint32_t bsrr = port->BSRR;
+    uint32_t odr  = port->ODR;
+
+    odr |=  (bsrr & 0x0000FFFFU);           /* lower half sets */
+    odr &= ~((bsrr >> 16) & 0x0000FFFFU);   /* upper half resets */
+
+    port->ODR  = odr;
+    port->BSRR = 0U;
+}
 #endif /* GPIO_SIM */

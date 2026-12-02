@@ -10,16 +10,18 @@ ifeq ($(OS),Windows_NT)
     RMDIR    = if exist $(BUILD) rmdir /s /q $(BUILD)
     RUN_BITS = $(BUILD)\test_bits.exe
     RUN_GPIO = $(BUILD)\test_gpio_regs.exe
+    RUN_DRV  = $(BUILD)\test_gpio.exe
 else
     MKDIR    = mkdir -p $(BUILD)
     RMDIR    = rm -rf $(BUILD)
     RUN_BITS = ./$(BUILD)/test_bits.exe
     RUN_GPIO = ./$(BUILD)/test_gpio_regs.exe
+    RUN_DRV  = ./$(BUILD)/test_gpio.exe
 endif
 
 .PHONY: all test clean
 
-all: $(BUILD)/test_bits.exe $(BUILD)/test_gpio_regs.exe
+all: $(BUILD)/test_bits.exe $(BUILD)/test_gpio_regs.exe $(BUILD)/test_gpio.exe
 
 $(BUILD)/%.exe: tests/%.c $(LIB_SRC) $(HEADERS)
 	$(MKDIR)
@@ -28,6 +30,6 @@ $(BUILD)/%.exe: tests/%.c $(LIB_SRC) $(HEADERS)
 test: all
 	$(RUN_BITS)
 	$(RUN_GPIO)
-
+	$(RUN_DRV)
 clean:
 	$(RMDIR)

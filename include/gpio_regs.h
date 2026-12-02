@@ -33,6 +33,7 @@ _Static_assert(sizeof(gpio_regs_t)          == 0x28U, "struct size");
 extern gpio_regs_t sim_gpioa;
 extern gpio_regs_t sim_gpiob;
 void sim_gpio_reset(void);
+void sim_gpio_apply(gpio_regs_t *port);
 
 #define GPIOA (&sim_gpioa)
 #define GPIOB (&sim_gpiob)
